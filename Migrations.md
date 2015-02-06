@@ -22,7 +22,7 @@ The **AutomaticMigration** will check the record-type and its methods for follow
 * If the record-type is a **TimestampedRecord**, the timestamp-columns are added automatically
 
 **NOTE**: SQL created by this migration is not guaranteed to be accurate!
-Also the **revert** action drops the table, destroying all of its data.
+Also the **revert** action drops the table, destroying all of its data!
 
 ### Update
 The **update** action of the AutomaticMigration adds additional columns (i.e. if the record-type was extended), existing columns will not be modified. If configured, it will also drop any column it deems unused!
