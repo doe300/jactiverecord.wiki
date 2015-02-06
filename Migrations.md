@@ -25,7 +25,7 @@ The **AutomaticMigration** will check the record-type and its methods for follow
 Also the **revert** action drops the table, destroying all of its data.
 
 ### Update
-The **update** action of the AutomaticMigration adds additional columns (i.e. if the record-type was extended), existing columns will bot be modified. If configured, it will also drop any column it deems unused!
+The **update** action of the AutomaticMigration adds additional columns (i.e. if the record-type was extended), existing columns will not be modified. If configured, it will also drop any column it deems unused!
 
 ## ManualMigration
 This migration accepts 3 custom SQL-commands for the **apply**, **revert** and **update** action. Only the **apply**-command is required to be set.
