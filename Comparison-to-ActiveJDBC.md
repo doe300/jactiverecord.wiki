@@ -1,0 +1,2 @@
+Some of you might know of [ActiveJDBC](https://github.com/javalite/activejdbc).
+Though both libraries might seem to do exactly the same - implement ActiveRecord in Java - their approach is different. Here I want to list some differences or similarities.
