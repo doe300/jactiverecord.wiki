@@ -5,6 +5,9 @@ NOTE: Some statements may seem incorrect or judgmental to you. If that is the ca
 ## Features
 ActiveRecord seems to translate the philosophy and features of Ruby's ActiveRecord Pattern into Java. JActiveRecord is inspired by Ruby's library but goes its own way of doings things, mainly because I like it better.
 
+JActiveRecord aims to hide the database, even from the developer. While Ruby's ActiveRecord generates model-objects and their methods out of the database, JActiveRecord generates the database from the model-classes.
+Thus attempting to hide every bit of SQL code in its library.
+
 | Feature | JActiveRecord | ActiveJDBC |
 | ------- | ------------- | ---------- |
 | Records | Records extend abstract class Model | Records implement interface ActiveRecord |#
