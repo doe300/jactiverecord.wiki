@@ -10,7 +10,7 @@ Thus attempting to hide every bit of SQL code in its library.
 
 | Feature | JActiveRecord | ActiveJDBC |
 | ------- | ------------- | ---------- |
-| Records | Records extend abstract class Model | Records implement interface ActiveRecord |#
+| Records | Records implement interface ActiveRecord | Records extend abstract class Model |#
 | Database |
 | Attributes | object-oriented getter/setter | String-based get(key), set(key,value) |
 | Validation | ValidatedRecord and method overriding | Validator-objects |
