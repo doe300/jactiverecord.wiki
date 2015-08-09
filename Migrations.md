@@ -16,10 +16,13 @@ The **AutomaticMigration** will check the record-type and its methods for follow
 * **RecordType** to retrieve the table-name and the primary column
 * **Attribute** for the column-name and its SQL type as well as additional flags (**NULL**, **DEFAULT**)
 * _default_, _static_ and non-_public_ methods are ignore
+* **ExcludeAttribute** to exclude a method from being processed as attribute getter or setter
 * **AttributeGetter** to retrieve the column-name and try to guess the SQL type based on the return-type
 * **AttributeSetter** to retrieve the column-name and try to guess the SQL type based on the parameter-type
 * bean-style attribute-getters and setters the bean-style attribute-name is used as column-name and theirs return-value / parameter-type mapped to SQL type.
 * If the record-type is a **TimestampedRecord**, the timestamp-columns are added automatically
+
+This migration will also add any **Index** specified on the record-class.
 
 **NOTE**: SQL created by this migration is not guaranteed to be accurate!
 Also the **revert** action drops the table, destroying all of its data!
