@@ -31,7 +31,7 @@ Need an example? Here it is:
         @AddAttribute(name = "attr1", type = AttributeType.INTEGER),
         @AddAttribute(name = "attr2", type = AttributeType.BOOLEAN, hasSetter = false)
     })
-    public interface MyReord extends MyRecordGenerated {
+    public interface MyReord extends MyRecordAttributes {
         //MyRecordGenerated will contain the following methods:
         // public default Integer getAttr1()
         // public default void setAttr1(Integer value)
