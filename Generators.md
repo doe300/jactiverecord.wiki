@@ -28,3 +28,29 @@ Need an example? Here it is:
         public default Boolean isAttr2()
         { ... }
     }
+
+### Association-Generator
+The same concept can be used to generate attributes for associated records. To use this, annotate your record-type with *@Has*, *@BelongsTo*, *@HasManyThrough* or the compound annotation *@Associations* and extend or implement the generated interface. *@Has* can be configured to generate a has-one or a has-many association, whereas *@HasManyThrough* can be used to associate via an association-table. Here is an example:
+
+    @Associations(
+        belongsTo = {
+            @BelongsTo(name = "parent", associatedType = MyRecord.class)
+        },
+        has = {
+            @Has(name = "children", associatedType = MyRecord.class, isReadOnly = true)
+        }
+    )
+    public interface MyRecord extends MyRecordAssociations {
+        ...
+    }
+
+    //MyRecordAssociations .java 
+    public interface MyRecordAssociations extends ActiveRecord {
+        @Attribute(name = "parent", type = Integer.class, ...)
+        public default MyRecord getParent() 
+        { ... }
+        public default void setParent(MyRecord value) 
+        { ... }
+        public default RecordSet<MyRecord> getChildren()
+        { ... }
+    }
