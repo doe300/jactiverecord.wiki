@@ -1,4 +1,4 @@
-As of version *0.5*, JActiveRecord provides another easy way to add attributes, associations, indices and validations to record-types.
+As of version *0.5*, JActiveRecord provides another easy way to add attributes, associations and validations to record-types.
 
 **NOTE**: All of these *AnnotationProcessors* also provide useful compiler-checks to warn about possibly wrong implementation, e.g. naming or type-incompatibilities.
 
@@ -52,5 +52,24 @@ The same concept can be used to generate attributes for associated records. To u
         public default void setParent(MyRecord value) 
         { ... }
         public default RecordSet<MyRecord> getChildren()
+        { ... }
+    }
+
+### Validations-Generator
+The *ValidationGenerator* creates implementations for the validation-methods from *ValidatedRecord*. To specify validations, annotate your record-type with *@Validate* or *@Validates*. Although the *@Validation*-annotations are natively supported by the RecordBase, using the Validations-generator will remove the need to link the validations on runtime and therefore improve performance. Example follows:
+
+    @Validates({
+        @Validate(attribute= "name", type = ValidationType.NOT_NULL),
+        @Validate(attribute= "parent", type = ValidationType.POSITIVE)
+    })
+    public interface MyRecord extends MyRecordValidations {
+        ...
+    }
+
+    //MyRecordValidations .java 
+    public interface MyRecordValidations extends ValidatedRecord {
+        public default boolean isValid()
+        { ... }
+        public default void validate() throws ValidationFailed
         { ... }
     }
