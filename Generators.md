@@ -1,0 +1,1 @@
+As of version *0.4*, JActiveRecord provides another easy way to add attributes, associations, indices and validations to record-types.
